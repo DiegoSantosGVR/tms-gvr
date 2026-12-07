@@ -1730,7 +1730,7 @@ function exibirComparacao(data,valorNF,campos,rota){
       if((nome==='MOVVI'||nome==='CRUZEIRO')&&r.regraAplicada){
         extraRow=`<div class="compare-row"><span class="lbl">Regra aplicada</span><span class="val" style="font-size:12px">${r.regraAplicada}</span></div>`;
       }
-      div.innerHTML=`<div class="compare-header ${nome.toLowerCase()}"><span>${nome==='CRUZEIRO'?'CRUZEIRO DO SUL':nome}</span>${isMelhor?'<span class="badge-melhor">✓ Melhor</span>':''}</div>${repHTML(nome)}<div class="compare-body"><div class="compare-row"><span class="lbl">Valor total</span><span class="val ${corVal}">${fmt(r.valorTotal)}</span></div><div class="compare-row"><span class="lbl">Frete</span><span class="val">${fmt(r.valorFrete)}</span></div><div class="compare-row"><span class="lbl">Prazo</span><span class="val">${prazoHTML(r)}</span></div>${r.pesoCobrado?`<div class="compare-row"><span class="lbl">Peso cobrado</span><span class="val">${r.pesoCobrado.toFixed(2)} kg</span></div>`:''}${kpi?`<div class="compare-row"><span class="lbl">Frete/NF%</span><span class="val" style="color:${parseFloat(kpi)>15?'var(--red)':'var(--green)'}">${kpi}%</span></div>`:''}<div class="compare-row"><span class="lbl">Nº cotação</span><span class="val" style="font-size:12px;font-family:monospace">${r.numeroCotacao||'—'}</span></div>${extraRow}</div>`;
+      div.innerHTML=`<div class="compare-header ${nome.toLowerCase()}"><span>${nome==='CRUZEIRO'?'CRUZEIRO DO SUL':nome}</span>${isMelhor?'<span class="badge-melhor">✓ Melhor</span>':''}</div>${repHTML(nome)}<div class="compare-body"><div class="compare-row"><span class="lbl">Valor total</span><span class="val ${corVal}">${fmt(r.valorTotal)}</span></div><div class="compare-row"><span class="lbl">Prazo</span><span class="val">${prazoHTML(r)}</span></div>${r.pesoCobrado?`<div class="compare-row"><span class="lbl">Peso cobrado</span><span class="val">${r.pesoCobrado.toFixed(2)} kg</span></div>`:''}${kpi?`<div class="compare-row"><span class="lbl">Frete/NF%</span><span class="val" style="color:${parseFloat(kpi)>15?'var(--red)':'var(--green)'}">${kpi}%</span></div>`:''}<div class="compare-row"><span class="lbl">Nº cotação</span><span class="val" style="font-size:12px;font-family:monospace">${r.numeroCotacao||'—'}</span></div>${extraRow}</div>`;
     } else {
       const msg=e?'⚠️ '+e.erro:'Credenciais não informadas.';
       const _soft=/não atendida|Região|não cadastrada|não consta/i;
@@ -1814,7 +1814,7 @@ function gerarPDF() {
   // Tabela de cotações
   const resultados = (data.resultados || []).slice().sort((a,b)=>(a.valorTotal??1e12)-(b.valorTotal??1e12));
   const melhor = resultados.find(r => r.valorTotal != null)?.transportadora;
-  let html = `<thead><tr><th>Transportadora</th><th>Valor total</th><th>Frete</th><th>Prazo</th><th>Frete/NF%</th><th>Nº cotação</th></tr></thead><tbody>`;
+  let html = `<thead><tr><th>Transportadora</th><th>Valor total</th><th>Prazo</th><th>Frete/NF%</th><th>Nº cotação</th></tr></thead><tbody>`;
 
   const TRANSP_ORDER = ['JAMEF','MOVVI','CRUZEIRO','BRASPRESS','AIRSUPPLY'];
   TRANSP_ORDER.forEach(nome => {
@@ -1824,9 +1824,9 @@ function gerarPDF() {
       const kpi = valorNF > 0 ? (r.valorTotal/valorNF*100).toFixed(2)+'%' : '—';
       const cls = r.transportadora === melhor ? ' class="melhor-row"' : '';
       const tag = r.transportadora === melhor ? ' ✓' : '';
-      html += `<tr${cls}><td>${nome==='CRUZEIRO'?'CRUZEIRO DO SUL':nome}${tag}</td><td class="col-val">${fmt(r.valorTotal)}</td><td class="col-val">${fmt(r.valorFrete)}</td><td>${prazoTexto(r)}</td><td>${kpi}</td><td>${r.numeroCotacao||'—'}</td></tr>`;
+      html += `<tr${cls}><td>${nome==='CRUZEIRO'?'CRUZEIRO DO SUL':nome}${tag}</td><td class="col-val">${fmt(r.valorTotal)}</td><td>${prazoTexto(r)}</td><td>${kpi}</td><td>${r.numeroCotacao||'—'}</td></tr>`;
     } else {
-      html += `<tr><td>${nome}</td><td colspan="5" style="color:#999">${e ? e.erro : 'Não cotado'}</td></tr>`;
+      html += `<tr><td>${nome}</td><td colspan="4" style="color:#999">${e ? e.erro : 'Não cotado'}</td></tr>`;
     }
   });
   html += `</tbody>`;
