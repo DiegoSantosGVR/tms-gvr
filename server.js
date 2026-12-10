@@ -580,7 +580,7 @@ let bpSession = { jsessionid: null };
 const BRASPRESS_API = {
   host:      'api.braspress.com',
   path:      '/v1/cotacao/calcular/json',
-  authBasic: 'NjY5MzQ1NTUwMDE1MTRfUFJEOmUwNVdmbW5wOUE1bk9UTTc=',
+  authBasic: 'NjY5MzQ1NTUwMDE1MTRfUFJEOmc4NWJ0OTVLNFlYQ2M5MWQ=',
   cnpjRem:   '66934555001514',
 };
 
