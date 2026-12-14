@@ -425,8 +425,14 @@ async function jamefCotacao(campos) {
 
   if (result.status >= 400) {
     // Formato de erro confirmado: { situacao, mensagem, erros: [{detalhes, componenteFalho}] }
-    const detalhe = data.erros && data.erros[0] ? data.erros[0].detalhes : '';
-    throw new Error(data.mensagem || detalhe || data.message || `Erro ${result.status} JAMEF API`);
+    // Mostra a mensagem genérica E o detalhe específico (que ela própria pede p/ consultar),
+    // incluindo o campo que falhou, para diagnóstico.
+    const erro0   = (data.erros && data.erros[0]) || {};
+    const detalhe = erro0.detalhes || '';
+    const campo   = erro0.componenteFalho ? ` [campo: ${erro0.componenteFalho}]` : '';
+    const partes  = [data.mensagem, detalhe].filter(Boolean);
+    const msg     = (partes.length ? partes.join(' — ') : (data.message || `Erro ${result.status} JAMEF API`)) + campo;
+    throw new Error(msg);
   }
 
   // Status de sucesso é 201 (Created) na API JAMEF
